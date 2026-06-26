@@ -1,17 +1,311 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import CollectionCard from "../components/CollectionCard.astro";
+
+const stats = [
+	{ target: 150, label: "Alumnas satisfechas" },
+	{ target: 50, label: "Bailes de boda coreografiados" },
+	{ target: 8, label: "Años de experiencia" },
+	{ target: 500, label: "Clases impartidas" },
+];
+
+const services = [
+	{
+		title: "Funcional",
+		description:
+			"Entrenamiento funcional para ganar fuerza, movilidad y energía en el día a día, adaptado a cada nivel.",
+	},
+	{
+		title: "Zumba",
+		description:
+			"Clases llenas de ritmo y energía para disfrutar moviéndote, sin necesidad de saber bailar.",
+	},
+	{
+		title: "Pilates",
+		description:
+			"Fortalece tu centro, mejora tu postura y conecta con tu respiración en cada sesión.",
+	},
+	{
+		title: "Bailes de Boda",
+		description:
+			"Coreografías personalizadas para el día de tu boda, pensadas para que brilles sin nervios.",
+	},
+];
+
+const collections = [
+	{
+		title: "Mujer",
+		description: "Leggings y tops técnicos con un punto premium",
+		image: "/images/coleccion-mujer.jpg",
+	},
+	{
+		title: "Hombre",
+		description: "Comodidad y rendimiento para cada entrenamiento",
+		image: "/images/coleccion-hombre.jpg",
+	},
+	{
+		title: "Niños",
+		description: "Color y movimiento para los más pequeños",
+		image: "/images/coleccion-ninos.jpg",
+	},
+	{
+		title: "Accesorios",
+		description: "Los detalles que completan cada clase",
+		image: "/images/coleccion-accesorios.jpg",
+	},
+];
+
+const delays = ["", "enter-up-delay-1", "enter-up-delay-2", "enter-up-delay-3"];
 ---
 
 <Layout>
-	<main class="min-h-screen flex flex-col items-center justify-center text-center px-6">
-		<p class="text-sm uppercase tracking-widest text-primary font-semibold mb-4">
-			IGA Dance Fitness
-		</p>
-		<h1 class="text-4xl md:text-6xl font-extrabold mb-4">
-			Web corporativa
-		</h1>
-		<p class="text-ink/60 max-w-md">
-			Proyecto en construcción. Listo para desplegarse en Vercel.
-		</p>
+	<Header />
+
+	<main>
+		<!-- Hero -->
+		<section
+			id="inicio"
+			class="relative min-h-screen flex items-center pt-20 overflow-hidden"
+		>
+			<img
+				src="/images/hero.jpg"
+				alt="IGA Dance Fitness"
+				class="absolute inset-0 w-full h-full object-cover"
+			/>
+			<div class="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/50 to-ink/20"></div>
+
+			<div class="relative z-10 max-w-7xl mx-auto px-6 md:px-10 w-full">
+				<div class="max-w-xl text-white">
+					<p class="enter-up text-sm uppercase tracking-widest text-white/70 font-semibold mb-5">
+						Isa Guillén · Entrenadora de movimiento
+					</p>
+					<h1 class="enter-up enter-up-delay-1 font-display text-5xl md:text-7xl font-bold leading-[1.05] mb-6">
+						Mueve tu cuerpo.<br />Transforma tu vida.
+					</h1>
+					<p class="enter-up enter-up-delay-2 text-white/80 text-lg max-w-md mb-10">
+						Entrenamiento Funcional, Zumba, Pilates y Bailes de Boda en un
+						espacio pensado para disfrutar moviéndote.
+					</p>
+					<div class="enter-up enter-up-delay-3 flex flex-wrap gap-4">
+						<a
+							href="#contacto"
+							class="bg-primary hover:bg-primary-hover transition-colors text-white text-sm font-semibold uppercase tracking-wider px-7 py-4 rounded-full"
+						>
+							Reserva tu clase
+						</a>
+						<a
+							href="#sobre-isa"
+							class="border border-white/40 hover:border-white transition-colors text-white text-sm font-semibold uppercase tracking-wider px-7 py-4 rounded-full"
+						>
+							Conoce a Isa
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Sobre Isa -->
+		<section id="sobre-isa" class="py-24 md:py-32">
+			<div class="max-w-7xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+				<div class="fade-in-up relative rounded-3xl overflow-hidden aspect-[3/4] order-1 md:order-none">
+					<img
+						src="/images/bio-isa.jpg"
+						alt="Isa Guillén, entrenadora de movimiento"
+						class="absolute inset-0 w-full h-full object-cover"
+					/>
+				</div>
+				<div>
+					<p class="fade-in-up text-sm uppercase tracking-widest text-primary font-semibold mb-4">
+						Sobre Isa
+					</p>
+					<h2 class="fade-in-up font-display text-4xl md:text-5xl font-bold mb-6">
+						Una entrenadora de movimiento, no solo de ejercicio
+					</h2>
+					<p class="fade-in-up text-ink/60 leading-relaxed mb-4">
+						Isa Guillén es la fundadora de IGA Dance Fitness. Graduada en
+						Ciencias de la Actividad Física y del Deporte (CAFD) y en
+						Magisterio, combina el conocimiento técnico del entrenamiento con
+						la pedagogía de la enseñanza para diseñar clases que se adaptan a
+						cada cuerpo y a cada etapa de la vida.
+					</p>
+					<p class="fade-in-up text-ink/60 leading-relaxed mb-8">
+						De ahí nacen sus cuatro especialidades: Funcional, Zumba, Pilates
+						y Bailes de Boda — cuatro maneras distintas de moverte, pensadas
+						siempre desde el mismo lugar: que disfrutes el proceso.
+					</p>
+					<p class="fade-in-up font-display italic text-2xl text-ink/80">
+						"Para mí, moverse es mucho más que entrenar: es conectar contigo."
+					</p>
+				</div>
+			</div>
+
+			<!-- Estadísticas -->
+			<div class="bg-primary mt-20 md:mt-28 py-16">
+				<div class="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+					{stats.map((stat) => (
+						<div class="fade-in-up">
+							<p class="font-display text-4xl md:text-5xl font-bold mb-2">
+								+<span class="counter" data-target={stat.target}>0</span>
+							</p>
+							<p class="text-white/70 text-sm uppercase tracking-wider">
+								{stat.label}
+							</p>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- Servicios -->
+		<section id="servicios" class="py-24 md:py-32">
+			<div class="max-w-7xl mx-auto px-6 md:px-10">
+				<div class="max-w-xl mb-16">
+					<p class="fade-in-up text-sm uppercase tracking-widest text-primary font-semibold mb-4">
+						Servicios
+					</p>
+					<h2 class="fade-in-up font-display text-4xl md:text-5xl font-bold">
+						Cuatro formas de moverte
+					</h2>
+				</div>
+
+				<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+					<ServiceCard
+						title={services[0].title}
+						description={services[0].description}
+						delayClass={delays[0]}
+					>
+						<Fragment slot="icon">
+							<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+								<path d="M6.5 6.5 17.5 17.5" />
+								<path d="M4 4l3 3M20 20l-3-3" />
+								<rect x="2" y="9" width="4" height="6" rx="1" />
+								<rect x="18" y="9" width="4" height="6" rx="1" />
+								<path d="M6 12h12" />
+							</svg>
+						</Fragment>
+					</ServiceCard>
+
+					<ServiceCard
+						title={services[1].title}
+						description={services[1].description}
+						delayClass={delays[1]}
+					>
+						<Fragment slot="icon">
+							<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+								<path d="M9 18V5l12-2v13" />
+								<circle cx="6" cy="18" r="3" />
+								<circle cx="18" cy="16" r="3" />
+							</svg>
+						</Fragment>
+					</ServiceCard>
+
+					<ServiceCard
+						title={services[2].title}
+						description={services[2].description}
+						delayClass={delays[2]}
+					>
+						<Fragment slot="icon">
+							<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+								<circle cx="12" cy="12" r="9" />
+								<circle cx="12" cy="12" r="3" />
+							</svg>
+						</Fragment>
+					</ServiceCard>
+
+					<ServiceCard
+						title={services[3].title}
+						description={services[3].description}
+						delayClass={delays[3]}
+					>
+						<Fragment slot="icon">
+							<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+								<circle cx="8.5" cy="12" r="4.5" />
+								<circle cx="15.5" cy="12" r="4.5" />
+							</svg>
+						</Fragment>
+					</ServiceCard>
+				</div>
+			</div>
+		</section>
+
+		<!-- Colecciones -->
+		<section id="colecciones" class="py-24 md:py-32 bg-cream">
+			<div class="max-w-7xl mx-auto px-6 md:px-10">
+				<div class="max-w-xl mb-16">
+					<p class="fade-in-up text-sm uppercase tracking-widest text-primary font-semibold mb-4">
+						Colecciones
+					</p>
+					<h2 class="fade-in-up font-display text-4xl md:text-5xl font-bold mb-4">
+						Viste tu movimiento
+					</h2>
+					<p class="fade-in-up text-ink/60">
+						Ropa y accesorios pensados para entrenar, bailar y disfrutar con
+						estilo.
+					</p>
+				</div>
+
+				<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+					{collections.map((collection, i) => (
+						<CollectionCard
+							title={collection.title}
+							description={collection.description}
+							image={collection.image}
+							delayClass={delays[i]}
+						/>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- Contacto -->
+		<section id="contacto" class="py-24 md:py-32">
+			<div class="max-w-7xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-12 items-center">
+				<div>
+					<p class="fade-in-up text-sm uppercase tracking-widest text-primary font-semibold mb-4">
+						Contacto
+					</p>
+					<h2 class="fade-in-up font-display text-4xl md:text-5xl font-bold mb-6">
+						Empieza a moverte hoy
+					</h2>
+					<p class="fade-in-up text-ink/60 leading-relaxed mb-8 max-w-md">
+						Escríbenos y reservamos juntas tu primera clase. Cuéntanos qué
+						buscas — Funcional, Zumba, Pilates o tu coreografía de boda — y te
+						respondemos lo antes posible.
+					</p>
+					<a
+						href="https://wa.me/34600000000"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="fade-in-up inline-flex items-center gap-2 bg-primary hover:bg-primary-hover transition-colors text-white text-sm font-semibold uppercase tracking-wider px-7 py-4 rounded-full"
+					>
+						Escríbenos por WhatsApp
+					</a>
+				</div>
+
+				<div class="fade-in-up bg-cream rounded-3xl p-8 md:p-10 space-y-6">
+					<div>
+						<p class="text-xs uppercase tracking-wider text-ink/40 mb-1">Email</p>
+						<p class="font-medium">hola@igadancefitness.com</p>
+					</div>
+					<div>
+						<p class="text-xs uppercase tracking-wider text-ink/40 mb-1">Teléfono</p>
+						<p class="font-medium">+34 600 000 000</p>
+					</div>
+					<div>
+						<p class="text-xs uppercase tracking-wider text-ink/40 mb-1">Instagram</p>
+						<p class="font-medium">@igadancefitness</p>
+					</div>
+					<div>
+						<p class="text-xs uppercase tracking-wider text-ink/40 mb-1">Ubicación</p>
+						<p class="font-medium">España</p>
+					</div>
+				</div>
+			</div>
+		</section>
 	</main>
+
+	<Footer />
 </Layout>

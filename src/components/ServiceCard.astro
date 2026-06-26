@@ -1,0 +1,17 @@
+---
+interface Props {
+	title: string;
+	description: string;
+	delayClass?: string;
+}
+
+const { title, description, delayClass = "" } = Astro.props;
+---
+
+<div class={`fade-in-up ${delayClass} bg-cream rounded-3xl p-8 md:p-10 h-full flex flex-col`}>
+	<div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-6">
+		<slot name="icon" />
+	</div>
+	<h3 class="font-display text-2xl font-bold mb-3">{title}</h3>
+	<p class="text-ink/60 leading-relaxed">{description}</p>
+</div>

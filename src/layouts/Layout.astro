@@ -1,9 +1,13 @@
 ---
 interface Props {
 	title?: string;
+	description?: string;
 }
 
-const { title = "IGA Dance Fitness · Corporativa" } = Astro.props;
+const {
+	title = "IGA Dance Fitness · Isa Guillén",
+	description = "Entrenamiento Funcional, Zumba, Pilates y Bailes de Boda con Isa Guillén. Entrenadora de movimiento (CAFD y Magisterio).",
+} = Astro.props;
 ---
 
 <html lang="es">
@@ -12,12 +16,13 @@ const { title = "IGA Dance Fitness · Corporativa" } = Astro.props;
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
 		<title>{title}</title>
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Playfair+Display:ital@0;1&display=swap"
 			rel="stylesheet"
 		/>
 
@@ -28,16 +33,104 @@ const { title = "IGA Dance Fitness · Corporativa" } = Astro.props;
 					extend: {
 						fontFamily: {
 							sans: ["Geist", "system-ui", "sans-serif"],
+							display: ["Playfair Display", "serif"],
 						},
 						colors: {
 							primary: "#941c56",
 							"primary-hover": "#7a1747",
 							ink: "#030302",
 							border: "#d3cec5",
+							cream: "#fbf7f5",
 						},
 					},
 				},
 			};
+		</script>
+
+		<style is:global>
+			.fade-in-up {
+				opacity: 0;
+				transform: translateY(28px);
+				transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+			}
+			.fade-in-up.is-visible {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+			@keyframes enterUp {
+				from {
+					opacity: 0;
+					transform: translateY(28px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+			.enter-up {
+				animation: enterUp 1s ease-out both;
+			}
+			.enter-up-delay-1 {
+				animation-delay: 0.15s;
+			}
+			.enter-up-delay-2 {
+				animation-delay: 0.3s;
+			}
+			.enter-up-delay-3 {
+				animation-delay: 0.45s;
+			}
+
+			html {
+				scroll-behavior: smooth;
+			}
+		</style>
+
+		<script is:inline>
+			document.addEventListener("DOMContentLoaded", () => {
+				requestAnimationFrame(() => {
+					requestAnimationFrame(() => {
+						const observer = new IntersectionObserver(
+							(entries) => {
+								for (const entry of entries) {
+									if (entry.isIntersecting) {
+										entry.target.classList.add("is-visible");
+										observer.unobserve(entry.target);
+									}
+								}
+							},
+							{ threshold: 0.15 }
+						);
+						document
+							.querySelectorAll(".fade-in-up")
+							.forEach((el) => observer.observe(el));
+
+						const counterObserver = new IntersectionObserver(
+							(entries) => {
+								for (const entry of entries) {
+									if (!entry.isIntersecting) continue;
+									counterObserver.unobserve(entry.target);
+									const el = entry.target;
+									const target = Number(el.dataset.target || "0");
+									const duration = 1600;
+									const start = performance.now();
+									const tick = (now) => {
+										const progress = Math.min((now - start) / duration, 1);
+										const eased = 1 - Math.pow(1 - progress, 3);
+										el.textContent = Math.round(eased * target).toString();
+										if (progress < 1) requestAnimationFrame(tick);
+									};
+									requestAnimationFrame(tick);
+								}
+							},
+							{ threshold: 0.4 }
+						);
+						document
+							.querySelectorAll(".counter")
+							.forEach((el) => counterObserver.observe(el));
+					});
+				});
+			});
 		</script>
 	</head>
 	<body class="font-sans text-ink bg-white">
