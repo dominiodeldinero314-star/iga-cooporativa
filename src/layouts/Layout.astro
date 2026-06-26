@@ -1,0 +1,46 @@
+---
+interface Props {
+	title?: string;
+}
+
+const { title = "IGA Dance Fitness · Corporativa" } = Astro.props;
+---
+
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+
+		<script src="https://cdn.tailwindcss.com" is:inline></script>
+		<script is:inline>
+			tailwind.config = {
+				theme: {
+					extend: {
+						fontFamily: {
+							sans: ["Geist", "system-ui", "sans-serif"],
+						},
+						colors: {
+							primary: "#941c56",
+							"primary-hover": "#7a1747",
+							ink: "#030302",
+							border: "#d3cec5",
+						},
+					},
+				},
+			};
+		</script>
+	</head>
+	<body class="font-sans text-ink bg-white">
+		<slot />
+	</body>
+</html>
